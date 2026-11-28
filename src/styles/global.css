@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe6ff;
+  --color-brand-500: #3b6cf6;
+  --color-brand-700: #2347b8;
+  --color-ink-900: #101828;
+  --color-ink-600: #475467;
+  --color-ink-200: #e4e7ec;
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white font-sans text-ink-900 antialiased;
+}
+
+:focus-visible {
+  @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+}
+
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white;
+}
+
+.container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+.section {
+  @apply py-16 sm:py-24;
+}
+
+.eyebrow {
+  @apply text-sm font-semibold uppercase tracking-widest text-brand-700;
+}
+
+.heading-xl {
+  @apply text-3xl font-bold leading-tight tracking-tight sm:text-5xl;
+}
+
+.heading-lg {
+  @apply text-2xl font-bold tracking-tight sm:text-3xl;
+}
+
+.body-lg {
+  @apply text-lg leading-8 text-ink-600;
+}
+
+.prose-page h2 {
+  @apply mt-10 text-2xl font-semibold;
+}
+
+.prose-page h3 {
+  @apply mt-8 text-xl font-semibold;
+}
+
+.prose-page p {
+  @apply mt-4 leading-8 text-ink-600;
+}
+
+.prose-page ul {
+  @apply mt-4 list-disc space-y-2 pl-6 text-ink-600;
+}

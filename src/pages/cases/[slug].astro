@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('cases', ({ data }) => !data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'cases'> };
+const { Content } = await entry.render();
+---
+
+<BaseLayout title={entry.data.client} description={entry.data.background}>
+  <article class="section">
+    <div class="container-page grid gap-12 lg:grid-cols-[1.4fr_0.6fr]">
+      <div>
+        <p class="eyebrow">客户案例</p>
+        <h1 class="heading-xl mt-4">{entry.data.client}</h1>
+        <p class="body-lg mt-5">{entry.data.background}</p>
+        <div class="prose-page mt-10 max-w-3xl"><Content /></div>
+        {entry.data.quote && <blockquote class="mt-10 border-l-4 border-brand-500 pl-5 text-lg italic text-ink-600">“{entry.data.quote}”</blockquote>}
+      </div>
+      <aside class="rounded-2xl border border-ink-200 bg-brand-50/60 p-6">
+        <h2 class="text-lg font-semibold">项目成效</h2>
+        <ul class="mt-4 space-y-3 text-sm leading-7 text-ink-600">
+          {entry.data.results.map((item) => <li>• {item}</li>)}
+        </ul>
+        <div class="mt-6"><CtaButton href="/contact" label="讨论类似场景" /></div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

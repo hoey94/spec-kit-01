@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CapabilityList from '../components/CapabilityList.astro';
+import ScenarioList from '../components/ScenarioList.astro';
+import CtaButton from '../components/CtaButton.astro';
+import { getCollection } from 'astro:content';
+
+const capabilities = await getCollection('capabilities', ({ data }) => !data.draft);
+const scenarios = await getCollection('scenarios', ({ data }) => !data.draft);
+const highlights = capabilities.slice(0, 3).map((item) => ({
+  title: item.data.title,
+  description: item.data.value,
+}));
+---
+
+<BaseLayout>
+  <Hero highlights={highlights} />
+
+  <section class="section">
+    <div class="container-page">
+      <p class="eyebrow">产品能力</p>
+      <h2 class="heading-lg mt-3">围绕业务成果设计的能力组合</h2>
+      <p class="body-lg mt-4 max-w-3xl">从资料理解到数据洞察，再到流程自动化，每一项能力都可以独立使用，也可以组合为完整方案。</p>
+      <div class="mt-10">
+        <CapabilityList items={capabilities} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-brand-50/60">
+    <div class="container-page">
+      <p class="eyebrow">解决方案</p>
+      <h2 class="heading-lg mt-3">找到与您的角色匹配的使用场景</h2>
+      <div class="mt-10">
+        <ScenarioList items={scenarios} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page flex flex-col items-start justify-between gap-6 rounded-3xl border border-ink-200 bg-white p-8 shadow-sm sm:flex-row sm:items-center">
+      <div>
+        <h2 class="heading-lg">准备了解方案如何落地？</h2>
+        <p class="mt-3 text-ink-600">告诉我们您的业务场景，顾问会在 1 个工作日内回复。</p>
+      </div>
+      <CtaButton href="/contact" label="预约咨询" />
+    </div>
+  </section>
+</BaseLayout>

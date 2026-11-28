@@ -1,0 +1,51 @@
+---
+import config from '../content/site-config.json';
+
+const pathname = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<header class="sticky top-0 z-40 border-b border-ink-200 bg-white/90 backdrop-blur">
+  <div class="container-page flex h-16 items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-2 font-bold tracking-tight">
+      <img src={config.logo.src} alt={config.logo.alt} width="32" height="32" class="h-8 w-8" />
+      <span>{config.brandName}</span>
+    </a>
+
+    <nav aria-label="主导航" class="hidden items-center gap-6 lg:flex">
+      {config.nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          class:list={[
+            'text-sm font-medium transition-colors hover:text-brand-700',
+            isActive(item.href) ? 'text-brand-700' : 'text-ink-600',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <details class="relative lg:hidden">
+      <summary class="cursor-pointer rounded-lg border border-ink-200 px-3 py-2 text-sm font-medium">
+        菜单
+      </summary>
+      <nav aria-label="移动端导航" class="absolute right-0 mt-2 w-56 rounded-xl border border-ink-200 bg-white p-2 shadow-xl">
+        {config.nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'block rounded-lg px-3 py-2 text-sm',
+              isActive(item.href) ? 'bg-brand-50 text-brand-700' : 'text-ink-600',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </details>
+  </div>
+</header>

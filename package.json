@@ -1,0 +1,26 @@
+{
+  "name": "enterprise-website-001",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:e2e": "playwright test --config tests/playwright.config.ts",
+    "lighthouse": "lighthouse http://localhost:4321 --config-path=tests/lighthouse/lighthouserc.json --chrome-flags=--headless --output=json --output-path=./lighthouse-report.json"
+  },
+  "dependencies": {
+    "astro": "^5.13.0",
+    "@astrojs/sitemap": "^3.4.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "@playwright/test": "^1.55.0",
+    "lighthouse": "^12.8.0"
+  }
+}

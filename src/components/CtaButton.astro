@@ -1,0 +1,15 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  variant?: 'primary' | 'secondary';
+}
+
+const { href, label, variant = 'primary' } = Astro.props;
+const classes =
+  variant === 'primary'
+    ? 'inline-flex items-center justify-center rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-500'
+    : 'inline-flex items-center justify-center rounded-xl border border-brand-700 px-5 py-3 text-sm font-semibold text-brand-700 transition hover:bg-brand-50';
+---
+
+<a href={href} class={classes}>{label}</a>

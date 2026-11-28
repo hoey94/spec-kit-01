@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ScenarioList from '../../components/ScenarioList.astro';
+import { getCollection } from 'astro:content';
+
+const scenarios = await getCollection('scenarios', ({ data }) => !data.draft);
+---
+
+<BaseLayout title="解决方案" description="按角色和业务场景了解云启科技的解决方案。">
+  <section class="section">
+    <div class="container-page">
+      <p class="eyebrow">解决方案</p>
+      <h1 class="heading-xl mt-4">从业务问题出发，而不是从功能出发</h1>
+      <p class="body-lg mt-5 max-w-3xl">选择与您最接近的角色或场景，查看对应能力与预期成效。</p>
+      <div class="mt-12"><ScenarioList items={scenarios} /></div>
+    </div>
+  </section>
+</BaseLayout>

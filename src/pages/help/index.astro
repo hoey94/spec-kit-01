@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+const entries = await getCollection('help', ({ data }) => !data.draft);
+const groups = new Map<string, CollectionEntry<'help'>[]>();
+for (const entry of entries) {
+  const list = groups.get(entry.data.category) ?? [];
+  list.push(entry);
+  groups.set(entry.data.category, list);
+}
+---
+
+<BaseLayout title="帮助中心" description="常见问题、使用指南与安全说明。">
+  <section class="section">
+    <div class="container-page">
+      <p class="eyebrow">帮助中心</p>
+      <h1 class="heading-xl mt-4">自助获取答案</h1>
+      <p class="body-lg mt-5 max-w-3xl">按分类浏览常见问题与使用指南；如果没有找到答案，可以直接提交咨询。</p>
+      <div class="mt-12 grid gap-10">
+        {[...groups.entries()].map(([category, items]) => (
+          <section>
+            <h2 class="heading-lg">{category}</h2>
+            <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+              {items.map((item) => (
+                <li class="rounded-xl border border-ink-200 p-5 transition hover:border-brand-500">
+                  <a class="font-semibold text-brand-700 hover:underline" href={`/help/${item.slug}`}>{item.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

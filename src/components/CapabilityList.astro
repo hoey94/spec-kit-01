@@ -1,0 +1,23 @@
+---
+import Card from './Card.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  items: CollectionEntry<'capabilities'>[];
+}
+
+const { items } = Astro.props;
+const sorted = [...items].sort((a, b) => a.data.order - b.data.order);
+---
+
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {sorted.map((item) => (
+    <Card
+      eyebrow="产品能力"
+      title={item.data.title}
+      description={item.data.value}
+      meta={item.data.usage}
+      href={`/capabilities/${item.slug}`}
+    />
+  ))}
+</div>

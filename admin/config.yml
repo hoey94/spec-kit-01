@@ -1,0 +1,73 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: public
+public_folder: /
+
+collections:
+  - name: "capabilities"
+    label: "产品能力"
+    folder: "src/content/capabilities"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "用户价值", name: "value", widget: "string" }
+      - { label: "典型使用方式", name: "usage", widget: "string" }
+      - { label: "图标", name: "icon", widget: "string", required: false }
+      - { label: "排序", name: "order", widget: "number", default: 0 }
+      - { label: "关联场景", name: "relatedScenarios", widget: "list", required: false }
+      - { label: "草稿", name: "draft", widget: "boolean", default: true }
+      - { label: "正文", name: "body", widget: "markdown" }
+
+  - name: "scenarios"
+    label: "解决方案"
+    folder: "src/content/scenarios"
+    create: true
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "目标角色", name: "role", widget: "string" }
+      - { label: "业务问题", name: "problem", widget: "string" }
+      - { label: "解决方案", name: "solution", widget: "string" }
+      - { label: "关联能力", name: "capabilities", widget: "list" }
+      - { label: "预期成效", name: "outcomes", widget: "list" }
+      - { label: "排序", name: "order", widget: "number", default: 0 }
+      - { label: "草稿", name: "draft", widget: "boolean", default: true }
+      - { label: "正文", name: "body", widget: "markdown" }
+
+  - name: "cases"
+    label: "客户案例"
+    folder: "src/content/cases"
+    create: true
+    fields:
+      - { label: "客户标识", name: "client", widget: "string" }
+      - { label: "背景", name: "background", widget: "string" }
+      - { label: "关联场景", name: "scenario", widget: "string", required: false }
+      - { label: "成效", name: "results", widget: "list" }
+      - { label: "引述", name: "quote", widget: "string", required: false }
+      - { label: "排序", name: "order", widget: "number", default: 0 }
+      - { label: "草稿", name: "draft", widget: "boolean", default: true }
+      - { label: "正文", name: "body", widget: "markdown" }
+
+  - name: "help"
+    label: "帮助内容"
+    folder: "src/content/help"
+    create: true
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "分类", name: "category", widget: "string" }
+      - { label: "关联能力", name: "relatedCapability", widget: "string", required: false }
+      - { label: "发布时间", name: "publishedAt", widget: "datetime", required: false }
+      - { label: "草稿", name: "draft", widget: "boolean", default: true }
+      - { label: "正文", name: "body", widget: "markdown" }
+
+  - name: "pages"
+    label: "内容页面"
+    folder: "src/content/pages"
+    create: true
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "描述", name: "description", widget: "string", required: false }
+      - { label: "草稿", name: "draft", widget: "boolean", default: true }
+      - { label: "正文", name: "body", widget: "markdown" }

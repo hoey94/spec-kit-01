@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout title="联系我们" description="提交咨询或申请试用，云启科技顾问会在 1 个工作日内回复。">
+  <section class="section">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="eyebrow">联系我们</p>
+        <h1 class="heading-xl mt-4">告诉我们您想解决的问题</h1>
+        <p class="body-lg mt-5">请尽量描述您的角色、当前流程中的痛点以及期望的交付物，我们会据此安排合适的顾问与您联系。</p>
+        <p class="mt-6 text-sm leading-7 text-ink-600">
+          提交即表示您已阅读并同意<a class="text-brand-700 hover:underline" href="/privacy">隐私说明</a>。
+        </p>
+      </div>
+      <ContactForm sourceSection="联系页面" />
+    </div>
+  </section>
+</BaseLayout>

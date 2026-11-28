@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CapabilityList from '../../components/CapabilityList.astro';
+import { getCollection } from 'astro:content';
+
+const capabilities = await getCollection('capabilities', ({ data }) => !data.draft);
+---
+
+<BaseLayout title="产品能力" description="了解云启科技的智能文档、数据洞察与流程自动化能力。">
+  <section class="section">
+    <div class="container-page">
+      <p class="eyebrow">产品能力</p>
+      <h1 class="heading-xl mt-4">把复杂任务拆解为可交付的成果</h1>
+      <p class="body-lg mt-5 max-w-3xl">每项能力都包含明确的用户价值和典型使用方式，便于您判断是否适合当前团队。</p>
+      <div class="mt-12"><CapabilityList items={capabilities} /></div>
+    </div>
+  </section>
+</BaseLayout>

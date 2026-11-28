@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+import { getCollection } from 'astro:content';
+
+const cases = await getCollection('cases', ({ data }) => !data.draft);
+const sorted = [...cases].sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="客户案例" description="了解云启科技在不同行业客户中的落地成效。">
+  <section class="section">
+    <div class="container-page">
+      <p class="eyebrow">客户案例</p>
+      <h1 class="heading-xl mt-4">来自真实业务场景的成效</h1>
+      <p class="body-lg mt-5 max-w-3xl">以下客户标识均按脱敏约定展示，重点呈现应用场景与可量化结果。</p>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {sorted.map((item) => (
+          <Card
+            eyebrow="客户案例"
+            title={item.data.client}
+            description={item.data.background}
+            meta={item.data.results.join(' · ')}
+            href={`/cases/${item.slug}`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

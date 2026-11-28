@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('help', ({ data }) => !data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'help'> };
+const { Content } = await entry.render();
+---
+
+<BaseLayout title={entry.data.title} description={`${entry.data.category} - ${entry.data.title}`}>
+  <article class="section">
+    <div class="container-page grid gap-12 lg:grid-cols-[1.4fr_0.6fr]">
+      <div>
+        <p class="eyebrow">{entry.data.category}</p>
+        <h1 class="heading-xl mt-4">{entry.data.title}</h1>
+        <div class="prose-page mt-8 max-w-3xl"><Content /></div>
+      </div>
+      <aside class="rounded-2xl border border-ink-200 bg-brand-50/60 p-6">
+        <h2 class="text-lg font-semibold">没有找到答案？</h2>
+        <p class="mt-3 text-sm leading-7 text-ink-600">请提交咨询，我们会安排顾问为您解答。</p>
+        <div class="mt-6"><CtaButton href="/contact" label="联系我们" /></div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

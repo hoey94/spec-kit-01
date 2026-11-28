@@ -1,0 +1,51 @@
+---
+import CtaButton from './CtaButton.astro';
+import config from '../content/site-config.json';
+
+interface Highlight {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  highlights: Highlight[];
+}
+
+const { highlights } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white">
+  <div class="container-page grid gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
+    <div>
+      <p class="eyebrow">{config.brandName} · 企业级解决方案</p>
+      <h1 class="heading-xl mt-5">{config.tagline}</h1>
+      <p class="body-lg mt-6 max-w-2xl">{config.description}</p>
+      <div class="mt-9 flex flex-wrap gap-4">
+        <CtaButton href="/contact" label="免费咨询" />
+        <CtaButton href="/capabilities" label="查看产品能力" variant="secondary" />
+      </div>
+      <dl class="mt-12 grid gap-6 sm:grid-cols-3">
+        {highlights.map((item) => (
+          <div>
+            <dt class="text-sm font-semibold">{item.title}</dt>
+            <dd class="mt-1 text-sm leading-6 text-ink-600">{item.description}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="relative hidden lg:block" aria-hidden="true">
+      <div class="absolute inset-0 rounded-3xl bg-white/70 shadow-2xl ring-1 ring-ink-200"></div>
+      <div class="relative m-8 grid gap-4 rounded-3xl p-8">
+        <div class="h-10 w-2/3 rounded-lg bg-brand-100"></div>
+        <div class="h-4 w-full rounded bg-ink-200"></div>
+        <div class="h-4 w-5/6 rounded bg-ink-200"></div>
+        <div class="h-4 w-4/6 rounded bg-ink-200"></div>
+        <div class="mt-4 grid grid-cols-3 gap-3">
+          <div class="h-20 rounded-xl bg-brand-50"></div>
+          <div class="h-20 rounded-xl bg-brand-50"></div>
+          <div class="h-20 rounded-xl bg-brand-50"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

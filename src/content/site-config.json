@@ -1,0 +1,28 @@
+{
+  "brandName": "云启科技",
+  "tagline": "让复杂业务变得简单可信",
+  "description": "云启科技面向企业提供智能文档、数据洞察与流程自动化能力，帮助团队以更低的协作成本交付更高质量的业务成果。",
+  "contactEmail": "hello@example.com",
+  "phone": "400-800-0000",
+  "address": "中国 · 上海",
+  "legalInfo": "示例企业官网内容，仅用于方案演示",
+  "logo": { "src": "/favicon.svg", "alt": "云启科技标识" },
+  "nav": [
+    { "label": "首页", "href": "/" },
+    { "label": "产品能力", "href": "/capabilities" },
+    { "label": "解决方案", "href": "/scenarios" },
+    { "label": "客户案例", "href": "/cases" },
+    { "label": "安全合规", "href": "/security" },
+    { "label": "帮助中心", "href": "/help" },
+    { "label": "联系我们", "href": "/contact" }
+  ],
+  "footerLinks": [
+    { "label": "隐私说明", "href": "/privacy" },
+    { "label": "法律信息", "href": "/legal" }
+  ],
+  "seoDefaults": {
+    "title": "云启科技 - 企业级智能解决方案",
+    "description": "云启科技为企业提供智能文档、数据洞察与流程自动化能力。",
+    "image": "/og-default.svg"
+  }
+}

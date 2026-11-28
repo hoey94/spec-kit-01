@@ -1,0 +1,41 @@
+---
+import config from '../content/site-config.json';
+---
+
+<footer class="border-t border-ink-200 bg-brand-50/60">
+  <div class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <div class="flex items-center gap-2 font-bold">
+        <img src={config.logo.src} alt={config.logo.alt} width="32" height="32" class="h-8 w-8" />
+        {config.brandName}
+      </div>
+      <p class="mt-3 text-sm leading-6 text-ink-600">{config.description}</p>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold">站点导航</h2>
+      <ul class="mt-3 space-y-2 text-sm text-ink-600">
+        {config.nav.map((item) => <li><a class="hover:text-brand-700" href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold">联系我们</h2>
+      <ul class="mt-3 space-y-2 text-sm text-ink-600">
+        <li>邮箱：<a class="hover:text-brand-700" href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></li>
+        <li>电话：{config.phone}</li>
+        <li>地址：{config.address}</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold">法律与备案</h2>
+      <ul class="mt-3 space-y-2 text-sm text-ink-600">
+        {config.footerLinks.map((item) => <li><a class="hover:text-brand-700" href={item.href}>{item.label}</a></li>)}
+      </ul>
+      <p class="mt-4 text-xs leading-5 text-ink-600">{config.legalInfo}</p>
+    </div>
+  </div>
+  <div class="border-t border-ink-200">
+    <div class="container-page py-6 text-xs text-ink-600">
+      © {new Date().getFullYear()} {config.brandName}. 保留所有权利。
+    </div>
+  </div>
+</footer>
